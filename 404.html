@@ -51,13 +51,14 @@
     --mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
     --sans:"Archivo",system-ui,sans-serif;
     --lh:28px;
+    --status-h:34px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{
     margin:0;background:var(--bg);color:var(--text);
     font-family:var(--mono);font-size:15px;line-height:1.75;
-    padding-bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding-bottom:calc(var(--status-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     -webkit-font-smoothing:antialiased;
   }
   ::selection{background:var(--yellow);color:#1c1c25}
@@ -200,23 +201,26 @@
   footer .eof{color:var(--faint)}
 
   /* ---------- status bar ---------- */
+  /* height include la safe-area: con border-box, il solo padding-bottom
+     (~34px su iPhone) schiacciava il contenuto a 0 e tagliava il testo */
   #status{
-    position:fixed;left:0;right:0;bottom:0;z-index:30;height:34px;
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    height:calc(var(--status-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     background:#14141c;border-top:1px solid var(--line);
-    display:flex;align-items:stretch;font-size:12.5px;color:var(--dim);
+    display:flex;align-items:stretch;font-size:12.5px;line-height:1.2;color:var(--dim);
     user-select:none;touch-action:manipulation;cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
   #status .mode{
     background:var(--green);color:#14141c;font-weight:700;letter-spacing:.06em;
-    display:flex;align-items:center;padding:0 14px;
+    display:flex;align-items:center;padding:0 14px;flex:none;white-space:nowrap;
   }
   #status .cell{display:flex;align-items:center;padding:0 14px;border-right:1px solid var(--line);white-space:nowrap}
   #status .spacer{flex:1;border-right:0}
-  #stMsg{flex:1;border-right:0;overflow:hidden;text-overflow:ellipsis;color:var(--yellow)}
+  #stMsg{flex:1 1 auto;min-width:0;border-right:0;overflow:hidden;text-overflow:ellipsis;color:var(--yellow)}
   #stMsg.err{color:var(--red)}
-  #status .right{border-right:0;border-left:1px solid var(--line)}
+  #status .right{border-right:0;border-left:1px solid var(--line);flex:none}
   #status b{color:var(--bright);font-weight:500}
   #clock{color:var(--yellow);margin-left:8px}
 
@@ -304,8 +308,11 @@
     .row{grid-template-columns:36px 1fr;padding:20px 4px}
     .row .meta{grid-column:2;text-align:left}
     .log li{grid-template-columns:92px 18px 1fr;padding:12px 2px}
+    #status{font-size:12px}
     #status .hide-m{display:none}
-    #status .cell{padding:0 10px}
+    #status .mode{padding:0 10px}
+    #status .cell{padding:0 8px}
+    #clock{margin-left:0}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
