@@ -1,7 +1,7 @@
-# Redirects from what the browser requests to what we serve
-/it/index.html      /it
-/en/index.html      /en
-/es/index.html      /es
-/it/*               /it/404.html
-/en/*               /en/404.html
-/es/*               /es/404.html
+# Redirect legacy: vecchie cartelle lingua -> pagina unica con ?lang=
+/it        /?lang=it   301!
+/en        /?lang=en   301!
+/es        /?lang=es   301!
+/it/*      /?lang=it   301!
+/en/*      /?lang=en   301!
+/es/*      /?lang=es   301!
