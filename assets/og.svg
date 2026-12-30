@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#1c1c25"/>
+<rect x="0" y="0" width="1200" height="56" fill="#23232f"/>
+<circle cx="36" cy="28" r="9" fill="#e06c75"/><circle cx="68" cy="28" r="9" fill="#f2d06b"/><circle cx="100" cy="28" r="9" fill="#98c379"/>
+<text x="140" y="37" font-family="monospace" font-size="24" fill="#c9c9d6">riccardo.md</text>
+<text x="90" y="190" font-family="monospace" font-size="30" fill="#98c379">riccardo@localhost:~$ whoami</text>
+<text x="90" y="320" font-family="sans-serif" font-weight="800" font-size="104" fill="#f5f5f7">Riccardo</text>
+<text x="90" y="430" font-family="sans-serif" font-weight="800" font-size="104" fill="none" stroke="#f5f5f7" stroke-width="2">Murachelli</text>
+<text x="90" y="520" font-family="monospace" font-size="30" fill="#c9c9d6">IT aziendale · caard.me · homelab · volontariato</text>
+<rect x="0" y="574" width="1200" height="56" fill="#f2d06b"/>
+<text x="36" y="612" font-family="monospace" font-weight="bold" font-size="26" fill="#1c1c25">NORMAL</text>
+<text x="900" y="612" font-family="monospace" font-size="26" fill="#1c1c25">riccardomurachelli.it</text>
+</svg>
